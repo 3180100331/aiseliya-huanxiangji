@@ -3942,7 +3942,13 @@ const NPC_SILHOUETTE = {
   '格鲁姆': '矮人族_男', '布林': '矮人族_男', '工坊技术员': '矮人族_男',
   '乌尔克': '兽人族_男', '塔娅': '兽人族_女', '哈格': '兽人族_男',
   '熊族代表': '兽人族_男', '狐族向导': '兽人族_男', '部族代表': '兽人族_男', '北境猎队领队': '兽人族_男',
-  '船务代表': '海族_男'
+  '船务代表': '海族_男',
+  /* 其他已由正文或种族身份确认的 NPC；无独立素材时复用相应通用剪影。 */
+  "女孩": "人族_女", "侍女": "人族_女", "艾妲": "人族_女",
+  "精灵祭司": "精灵族_男", "精灵守林人": "精灵族_男", "王庭长老": "精灵族_男",
+  "精灵园丁": "精灵族_男", "兽人向导": "兽人族_男", "哈维": "兽人族_男",
+  "银龙": "龙族", "龙族向导": "龙族", "港口海族引水员": "海族_男",
+  "海族货栈员": "海族_男", "魔族货栈员": "魔族_男", "魔族修理匠": "魔族_男"
 };
 /* 仅按剧情中明确的姓名或同一身份称谓匹配专属图。
    其他长老、工匠、向导、港务官等继续沿用原通用剪影，不推定为同一人。 */
@@ -3958,6 +3964,95 @@ const NPC_NAMED_SILHOUETTE = Object.freeze({
   "熊族代表": "npc_bear_delegate",
   "狐族向导": "npc_fox_guide"
 });
+/* 同一泛称在不同剧情中可能代表不同性别或种族。只对已有具体场景作遮罩映射，不把整片地区的居民当作同族。
+   初遇角色仍使用匿名剪影与原说话人标签，不提前显示姓名或专属立绘。 */
+const NPC_SCENE_SILHOUETTE = Object.freeze({
+  "reg:north01": {
+    "商贩": "兽人族_男"
+  },
+  "reg:ts01": {
+    "摊主": "人族_男"
+  },
+  "reg:elf02": {
+    "陌生男子": "精灵族_男"
+  },
+  "reg:north03": {
+    "陌生青年": "兽人族_男"
+  },
+  "reg:cp03": {
+    "门内的声音": "矮人族_女"
+  },
+  "reg:north08": {
+    "孩子": "兽人族_男"
+  },
+  "ex:EX-DA-02": {
+    "采药人": "人族_女"
+  },
+  "reg:ia-03": {
+    "巡夜者": "兽人族_男"
+  },
+  "reg:ia-04": {
+    "年长巡夜者": "兽人族_男"
+  },
+  "reg:ia-06": {
+    "年轻巡夜者": "兽人族_男"
+  },
+  "reg:v21-ia-r1": {
+    "年轻巡夜者": "兽人族_男"
+  },
+  "reg:clue-cm": {
+    "工匠": "矮人族_男"
+  },
+  "job:mage:L2": {
+    "工匠": "矮人族_男"
+  },
+  "job:alchemist:L2": {
+    "工匠": "矮人族_男"
+  },
+  "reg:life-post-POST-R05-赤铜山脉": {
+    "工匠": "矮人族_男"
+  },
+  "reg:m13-public-R-DW-02": {
+    "矿工": "矮人族_男",
+    "负责人": "矮人族_男"
+  },
+  "reg:m13-public-R-DW-03": {
+    "工匠仲裁员": "矮人族_男"
+  },
+  "reg:m13-deploy": {
+    "船队负责人": "海族_男"
+  },
+  "reg:v21-public-public:el2": {
+    "林鹿哨站向导": "精灵族_男"
+  },
+  "reg:v21-public-public:el3": {
+    "苗圃工匠": "精灵族_男"
+  },
+  "reg:v21-public-public:dw1": {
+    "矿务检修员": "矮人族_男"
+  },
+  "reg:v21-public-public:dw2": {
+    "工匠公会保管员": "矮人族_男"
+  },
+  "reg:v21-public-public:be1": {
+    "冬狼集镇巡夜者": "兽人族_男"
+  },
+  "reg:m13-sign-human": {
+    "获授权的联络官": "人族_男"
+  },
+  "reg:m13-sign-elf": {
+    "获授权的联络官": "精灵族_男"
+  },
+  "reg:m13-sign-dwarf": {
+    "获授权的联络官": "矮人族_男"
+  },
+  "reg:m13-sign-beastfolk": {
+    "获授权的联络官": "兽人族_男"
+  },
+  "reg:m13-sign-seafolk": {
+    "获授权的联络官": "海族_男"
+  }
+});
 function npcSilhouette(who){
   if (!who) return null;
   const namedKey = Object.prototype.hasOwnProperty.call(NPC_NAMED_SILHOUETTE,who) ? NPC_NAMED_SILHOUETTE[who] : null;
@@ -3971,6 +4066,8 @@ function npcSilhouette(who){
   const dwarfScene = /赤铜山脉|地底熔炉城|矮人|工匠协会/.test(place) || /^reg:m13-(?:sign-(?:end-)?dwarf|public-R-DW)/.test(scene);
   if (elfScene && ['长老','守卫','年轻祭司'].includes(who)) k = '精灵族_男';
   if (dwarfScene && ['技术员','矿务负责人','矿区负责人'].includes(who)) k = '矮人族_男';
+  const contextual = NPC_SCENE_SILHOUETTE[scene]?.[who];
+  if (typeof contextual === 'string' && NPCIMG[contextual]) k = contextual;
   return NPCIMG[k] ? k : null;
 }
 
