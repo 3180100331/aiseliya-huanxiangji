@@ -7095,7 +7095,7 @@ function hubCards(){
     if (!G.flags.copperDispatchResolved && !(held && held.flow === 'cp_station')) explore('灰锤旧站 · 遗迹回收', '《旧矿车的最后一班》· 调度室停止指令 / 检修 / 战斗 · 2 行动点', 2, () => runFlow('cp_station'), '站', '', '遗迹');
     if (G.flags.copperDispatchResolved && G.flags.noraMet && !G.flags.noraCooperationDone) life('铜铃街工坊 · 发明家的签名', '诺拉合作收束 · 0 行动点 · 不加入常驻队伍', '章', () => runFlow('cp_after_nora'));
     if (G.flags.copperDispatchResolved && !G.flags.copperEndSeen) life('区域收束 · 古炉还亮着', '0 行动点 · 俯瞰熔炉城', '炉', () => runFlow('cp_end'));
-    if (G.flags.copperEndSeen) life('熔炉城 · 故事完成', '赤铜山脉区域故事已完成；工坊与商店仍可使用', '炉', () => toast('赤铜山脉《永不熄灭的炉火》已完成。诺拉、洛里安等个人线待后续批次。', 3000));
+    if (G.flags.copperEndSeen) life('熔炉城 · 故事完成', '赤铜山脉区域故事已完成；工坊与商店仍可使用', '炉', () => toast('赤铜山脉《永不熄灭的炉火》已完成。诺拉的个人剧情可在人物档案与铜铃街工坊继续。', 3000));
     explore('赤铜山脉 · 公共回收区与晶洞', '普通探索 · 战斗 / 采集 / 奇遇（1 行动点）· 公共回收区', 1, () => exNormalExplore('CM', 'copper'), '矿');
     life('委托板', '赤铜山脉日常委托 · 接取不耗行动点', '板', () => openComBoard());
     life('熔炉城工坊商人', '赤铜山脉 · 工坊商人 · 0 行动点', '店', () => openShop('copper', 'buy'));
@@ -7112,7 +7112,7 @@ function hubCards(){
     if (G.flags.lorianContractDone && !G.flags.lorianFirstVoyageDone && !(held && held.flow === 'ts_voyage')) explore('潮声号 · 出航白帆岛', '《原来船会晃》→ 礁背海兽（击退 / 解除束缚 / 绕航）· 1 行动点', 1, () => runFlow('ts_voyage'), '航', '', '出航');
     if (G.flags.lorianFirstVoyageDone && !G.flags.lorianCooperationUnlocked) life('潮声号 · 下一笔生意', '本次航行结算 · 0 行动点', '账', () => runFlow('ts_settle'));
     if ((G.flags.whiteSailLighthouseDone || G.flags.lorianFirstVoyageDone || G.flags.lorianCooperationUnlocked) && !G.flags.coastEndSeen) life('区域收束 · 地图终于画到海上', '0 行动点 · 码头石阶', '海', () => runFlow('ts_end'));
-    if (G.flags.coastEndSeen) life('碧潮港 · 故事完成', '碧潮海岸区域故事已完成；公共渡船与港口仍可使用', '海', () => toast('碧潮海岸《金币与潮汐》已完成。洛里安与诺拉等个人线待后续批次。', 3000));
+    if (G.flags.coastEndSeen) life('碧潮港 · 故事完成', '碧潮海岸区域故事已完成；公共渡船与港口仍可使用', '海', () => toast('碧潮海岸《金币与潮汐》已完成。洛里安的个人剧情可在人物档案与潮声号继续。', 3000));
     explore('碧潮海岸 · 港口浅滩与近海', '普通探索 · 战斗 / 采集 / 奇遇（1 行动点）· 合法观测区', 1, () => exNormalExplore('BC', 'coast'), '潮');
     life('委托板', '碧潮海岸日常委托 · 接取不耗行动点', '板', () => openComBoard());
     life('海边集市', '碧潮海岸 · 港口集市 · 0 行动点', '店', () => openShop('coast', 'buy'));
@@ -23429,11 +23429,17 @@ REG_CALLS.no05 = async function(){
 /* ---------- NO-06 新炉之光（2AP，三阶段现场验收） ---------- */
 REG_CALLS.no06 = async function(){
   if (noDone('NO-06')){ toast('《新炉之光》已经验收。'); return; }
-  if (!noDone('NO-05') || !G.flags.noraPilotApproved){ toast('先取得合法试点许可。'); return; }
+  if (!noDone('NO-05')){ toast('先完成《点火之前》的公会申报。'); return; }
   if (!noAccess()){ toast('试点检修区在赤铜山脉。'); return; }
   const e = personalEvent('nora', 'NO-06');
   if (!e.data.phases) e.data.phases = [];
   await regBegin('reg:no-06', '新炉之光', '赤铜山脉 · 试点检修区', '上午', '诺拉 · 新炉之光');
+  if (!G.flags.noraPilotApproved){
+    await regN('上次申报没有取得试点许可。诺拉把检修记录与模拟结果重新整理好：该做的测试一项也不能省。');
+    const reapply = await regChoose([{ key: 'A', label: '如实补交记录，重新申请小规模试点。' }, { key: 'B', label: '先回去再准备一下。' }]);
+    if (reapply !== 'A'){ save(); return; }
+    G.flags.noraPilotApproved = true; save();
+  }
   if (!e.seen){
     await regN('有许可的工人、检修员和公会人员都在场。诺拉把待测试清单展开。');
     await regD('诺拉', '三阶段，一阶段一阶段来。任何一项异常都退回本阶段。');
@@ -23558,7 +23564,11 @@ function noraNextInfo(){
   const p = noP(), F = G.rel.nora ? G.rel.nora.F : 0, T = G.rel.nora ? G.rel.nora.T : 0;
   if (!no01Done()) return { ev: 'NO-01', title: 'NO-01《爆炸的见面礼》', where: '赤铜 · 工坊 · 0 行动点', here: true, flow: 'no_01', cost: 0 };
   if (!noDone('NO-A1')) return { ev: 'NO-A1', title: 'NO-A1《我明明放在这里了》', where: '工坊 · 0 行动点', here: true, flow: 'no_a1', cost: 0 };
-  if (!noDone('NO-02')) return { ev: 'NO-02', title: 'NO-02《失效的通风机》', where: '安全停机检修区 · 1 行动点', here: true, flow: 'no_02', cost: 1 };
+  if (!noDone('NO-02')){
+    if (!(G.flags.copperDispatchResolved || G.flags.noraCooperationDone || G.flags.cp08Done))
+      return { ev: null, title: '诺拉在等一份真实的检修委托', where: '先完成赤铜山脉的「灰锤旧站 · 遗迹回收」与「铜铃街工坊 · 发明家的签名」，再回来继续诺拉的个人线', here: true, flow: null, cost: 0 };
+    return { ev: 'NO-02', title: 'NO-02《失效的通风机》', where: '安全停机检修区 · 1 行动点', here: true, flow: 'no_02', cost: 1 };
+  }
   if (!noDone('NO-A2') && F >= 40 && T >= 30) return { ev: 'NO-A2', title: 'NO-A2《这只不是拿来卖的》', where: '工坊 · 0 行动点', here: true, flow: 'no_a2', cost: 0 };
   if (!noDone('NO-03')) return { ev: 'NO-03', title: 'NO-03《第九十九次实验》', where: '工坊模拟台 · 1 行动点', here: true, flow: 'no_03', cost: 1 };
   if (!noDone('NO-04')) return { ev: 'NO-04', title: 'NO-04《矿工的声音》', where: '铁砧镇演示台 · 1 行动点', here: true, flow: 'no_04', cost: 1 };
@@ -23579,6 +23589,8 @@ function noraHubCards(h){
     const cost = info.cost || 0;
     if (cost > 0) h.main(info.title, info.where, cost, () => runFlow(info.flow), { seal: '诺', ribbon: '个人线' });
     else h.life(info.title, info.where, '诺', () => runFlow(info.flow));
+  } else if (info && info.ev === null && info.where){
+    h.life(info.title, info.where, '诺', () => toast(info.where, 5200));
   } else {
     h.life('赤铜 · 拜访诺拉', '工坊 · 普通交谈 0 行动点', '诺', () => toast('她正在工坊；等下一件原个人事件开放时再来。'));
   }
@@ -24169,8 +24181,13 @@ REG_CALLS.lo07 = async function(){
   if (loDone('LO-07')){ toast('《无价之物》已经完成。'); return; }
   if (!loDone('LO-06') || !G.flags.lorianFamilyResolved){ toast('先完成家族协商。'); return; }
   if (!loAccess()){ toast('深层沉船勘测在碧潮海岸。'); return; }
-  if (!G.flags.coastDeepSurveyOpen){ toast('先取得深层沉船勘测许可，并主动接受。'); return; }
   await regBegin('reg:lo-07', '无价之物', '碧潮海岸 · 深层沉船', '上午', '洛里安 · 无价之物');
+  if (!G.flags.coastDeepSurveyOpen){
+    await regN('港口航线服务处核对了航线记录与潜水安全装备。登记员把深层沉船的勘测许可与本次私人打捞契约递到你们面前。');
+    const permit = await regChoose([{ key: 'A', label: '接受深层沉船勘测，登记本次航行。' }, { key: 'B', label: '先不接，再准备一下。' }]);
+    if (permit !== 'A'){ save(); return; }
+    G.flags.coastDeepSurveyOpen = true; save();
+  }
   await regN('深层勘测许可已生效。你和洛里安一同下潜，船舱里有一件他要取回的私人旧物。');
   await regN('勘测中船体受损。你们真实救援脱险，但那件旧物终究没能完好地带回。');
   await regD('洛里安', '损失是我的。船员的款，我一分不少地结清。');
@@ -24287,8 +24304,14 @@ function lorianNextInfo(){
   if (!personalCanPlay()) return null;
   if (!loAccess()) return { ev: null, title: '洛里安在碧潮海岸', where: '取得海岸道路并在当地合法拜访后办理', here: false, flow: null, cost: 0 };
   const p = loP(), F = G.rel.lorian ? G.rel.lorian.F : 0, T = G.rel.lorian ? G.rel.lorian.T : 0;
-  if (!lo01Done()) return { ev: 'LO-01', title: 'LO-01《昂贵的船票》', where: '潮声号泊位 · 0 行动点', here: true, flow: 'lo_01', cost: 0 };
-  if (!loDone('LO-02')) return { ev: 'LO-02', title: 'LO-02《沉船中的宝藏》', where: '浅海沉船 · 2 行动点', here: true, flow: 'lo_02', cost: 2 };
+  if (!lo01Done()){
+    if (!G.flags.lorianFirstVoyageDone) return { ev: null, title: '洛里安在潮声号整备', where: '先在碧潮海岸完成「潮声号 · 谈租船合同」与「潮声号 · 出航白帆岛」，再回来继续洛里安的个人线', here: true, flow: null, cost: 0 };
+    return { ev: 'LO-01', title: 'LO-01《昂贵的船票》', where: '潮声号泊位 · 0 行动点', here: true, flow: 'lo_01', cost: 0 };
+  }
+  if (!loDone('LO-02')){
+    if (!(G.flags.coastReefDone || G.flags.lorianCooperationUnlocked)) return { ev: null, title: '洛里安在等浅海航线开放', where: '先在碧潮海岸完成「潮声号 · 下一笔生意」或浅海测绘，再继续洛里安的个人线', here: true, flow: null, cost: 0 };
+    return { ev: 'LO-02', title: 'LO-02《沉船中的宝藏》', where: '浅海沉船 · 2 行动点', here: true, flow: 'lo_02', cost: 2 };
+  }
   if (!loDone('LO-A1')) return { ev: 'LO-A1', title: 'LO-A1《你买贵了》', where: '港口集市 · 0 行动点', here: true, flow: 'lo_a1', cost: 0 };
   if (!loDone('LO-03')) return { ev: 'LO-03', title: 'LO-03《船长的账本》', where: '潮声号 · 0 行动点', here: true, flow: 'lo_03', cost: 0 };
   if (!loDone('LO-04')) return { ev: 'LO-04', title: 'LO-04《深海拍卖会》', where: '拍卖厅 · 1 行动点', here: true, flow: 'lo_04', cost: 1 };
@@ -24310,6 +24333,8 @@ function lorianHubCards(h){
     const cost = info.cost || 0;
     if (cost > 0) h.main(info.title, info.where, cost, () => runFlow(info.flow), { seal: '航', ribbon: '个人线' });
     else h.life(info.title, info.where, '航', () => runFlow(info.flow));
+  } else if (info && info.ev === null && info.where){
+    h.life(info.title, info.where, '航', () => toast(info.where, 5200));
   } else {
     h.life('碧潮海岸 · 拜访洛里安', '潮声号 · 普通交谈 0 行动点', '航', () => toast('他正在船上；等下一件原个人事件开放时再来。'));
   }
@@ -30673,6 +30698,7 @@ function p3ProfileHTML(id){
     if(waiting&&id==='amiel'&&/^披风铺/.test(waiting.title))info='到白银王都时，可以和艾弥尔去披风铺。';
     else if(waiting&&id==='amiel'&&/^古代遗迹/.test(waiting.title))info='和艾弥尔完成一处古代遗迹后再聊。';
     else if(waiting&&id==='amiel'&&/^商道岔路/.test(waiting.title))info='继续调查各地的线索，留意商道上的新消息。';
+    else if(waiting&&/先完成|先在/.test(String(waiting.desc||'')))info=String(waiting.desc).replace(/\s*·\s*0 行动点\s*$/,'');
     else if(p3CanMeet(id))info=recruit?'先完成已开放的同行任务，之后再来相处。':'暂时没有新的私人剧情，可以先聊天或继续旅程。';
     else info='现在并不在一处，等到当地再拜访。';
     // 随队已能会面，但个人事业仍可能要求固定地方；给无门槛、无剧透的路线提示。
@@ -33463,7 +33489,7 @@ window.hubCards=function(){
   for(const [ev,s] of Object.entries(V21_EXTRAS)){
     const id=V21_OWNER[ev.slice(0,2)];if(offered.has(id)||!v21ExtraOK(ev))continue;offered.add(id);
     const cost=0;
-    cs.push({title:s.title,desc:'与'+CHAR_BY_ID[id].name+'相处',kind:'life',ribbon:'',seal:'约',cost,state:'ready',navGroup:'character',p3Owner:id,p3Event:ev,p3Actionable:true,p3Kind:'story',act:()=>hubAction(cost,()=>runFlow('v21_'+ev.toLowerCase()))});
+    cs.push({id:'v21e-'+ev,title:s.title,desc:'与'+CHAR_BY_ID[id].name+'相处',kind:'life',ribbon:'',seal:'约',cost,state:'ready',navGroup:'character',p3Owner:id,p3Event:ev,p3Actionable:true,p3Kind:'story',act:()=>hubAction(cost,()=>runFlow('v21_'+ev.toLowerCase()))});
   }
   return cs;
 };
@@ -33483,7 +33509,7 @@ window.hubCards=function(){
     if(!p3Known(id)||!v21Present(id)||!v21HasIntent(id)||lifeActivePartner(id)||!V21_TOWNS.includes(G.loc))continue;
     const ev={lyles:'LY-03',ian:'IA-03',lorian:'LO-05',kyle:'KY-04',leopold:'LP-03'}[id];
     if(!v21EvDone(id,ev)||(id==='leopold'?G.flags.v21TeaInvite?.[id]:G.flags.v21MarketMoment?.[id]))continue;
-    cs.push({title:id==='leopold'?'约定下次品茶':'约在集市碰面',desc:'普通城镇相处',kind:'life',seal:'约',cost:0,state:'ready',navGroup:'character',p3Owner:id,p3Event:'v21visit'+id,p3Actionable:true,p3Kind:'story',act:()=>hubAction(0,()=>runFlow('v21_visit_'+id))});
+    cs.push({id:'v21v-'+id,title:id==='leopold'?'约定下次品茶':'约在集市碰面',desc:'普通城镇相处',kind:'life',seal:'约',cost:0,state:'ready',navGroup:'character',p3Owner:id,p3Event:'v21visit'+id,p3Actionable:true,p3Kind:'story',act:()=>hubAction(0,()=>runFlow('v21_visit_'+id))});
   }
   return cs;
 };
@@ -35065,7 +35091,7 @@ for(const [ev,s] of Object.entries(V21_EXTRAS))for(const o of s.opts)if(o.f<0||o
 }
 V21_REPAIR_FLOWS['TH-L0-D']={id:'theodore',flow:'v21_repair_th-l0-d'};FLOWS['v21_repair_th-l0-d']=[{reg:'v21Repair',id:'theodore',key:'TH-L0-D'},{hub:true}];
 function v21PrivateCard(cs,id,ev,title,flow,cost=0){
- cs.push({title,desc:'与'+CHAR_BY_ID[id].name+'相处',kind:'life',seal:'约',cost,state:'ready',navGroup:'character',p3Owner:id,p3Event:ev,p3Actionable:true,p3Kind:'story',act:()=>hubAction(cost,()=>runFlow(flow))});
+ cs.push({id:'v21p-'+id+'-'+ev,title,desc:'与'+CHAR_BY_ID[id].name+'相处',kind:'life',seal:'约',cost,state:'ready',navGroup:'character',p3Owner:id,p3Event:ev,p3Actionable:true,p3Kind:'story',act:()=>hubAction(cost,()=>runFlow(flow))});
 }
 const V21_FLOW_RESUME={'LY-02':'ly_02','LY-04':'ly_04','KY-02':'ky_02','TH-03':'th_03','TH-04':'th_04','LP-02':'lp_02','LP-03':'lp_03','LP-04':'lp_04','LP-06':'lp_06','IA-02':'ia_02','IA-03':'ia_03','IA-06':'ia_06','LO-02':'lo_02','LO-04':'lo_04','XV-01':'xv_01','XV-07':'xv_07','OP-02':'op_02','OP-A3':'op_a3','OP-06':'op_06','SE-03':'se_03','SE-04':'se_04','SE-05':'se_05','SE-06':'se_06','SE-07':'se_07','NO-02':'no_02','NO-03':'no_03','BE-02':'be_02','BE-03':'be_03','BE-05':'be_05'};
 const v21FinalHub=hubCards;
@@ -37138,7 +37164,7 @@ const m13BeforeHubCards=hubCards;
 hubCards=function(){
  let cs=m13BeforeHubCards().filter(c=>c.title!=='终章 · 接受失败，结束旅程');
  if(!m13Open())return cs;
- const card=(title,desc,act,seal='约')=>({title,desc,kind:'main',kindLabel:'任务',seal,cost:0,state:'ready',navGroup:'quests',ribbon:'任务',act});
+ const card=(title,desc,act,seal='约')=>({id:'m13card-'+cs.length,title,desc,kind:'main',kindLabel:'任务',seal,cost:0,state:'ready',navGroup:'quests',ribbon:'任务',act});
  const r=beRec('BE06'),w=G.world;
  // Replace only legacy entrances for tasks implemented by this module.
  cs=cs.filter(c=>!(/长桌之约|长桌邀请/.test(c.title)&&!c.title.startsWith('重大目标 ·'))&&!(/^终章 · 继续完成核心处理/.test(c.title))&&!(/^终章.*(修复|处理)核心/.test(c.title)));
