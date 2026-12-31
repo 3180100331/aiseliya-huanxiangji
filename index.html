@@ -1446,8 +1446,232 @@ img{-webkit-user-drag:none}
   #vnPortrait .pcard-form>img{max-height:min(43vh,360px,max(70px,calc(100vh - 330px)));}
 }
 </style>
+<style id="mobile-adaptive">
+/* ============ 手机端适配层（2026-12-31 · 触屏 / 窄屏） ============ */
+@media (max-width: 760px), (max-height: 520px) and (max-width: 1024px){
+  html, body { -webkit-text-size-adjust: 100%; }
+  button, .btn, .tool, .act-btn, .hcard { touch-action: manipulation; }
+  .btn { min-width: 0; }
+
+  /* ---------- 通用弹窗 ---------- */
+  .overlay { padding: 6px; box-sizing: border-box; }
+  .modal, .modal.narrow, .modal.mid, .modal.wide, .modal.rv-modal, .modal.clue-pick-wrap {
+    width: calc(100vw - 12px) !important; max-width: calc(100vw - 12px) !important;
+    max-height: calc(100vh - 12px) !important; max-height: calc(100dvh - 12px) !important;
+    padding: 14px 12px 12px !important;
+  }
+  .modal-head { flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding-bottom: 8px; margin-bottom: 10px; }
+  .modal-title { font-size: 20px !important; letter-spacing: .1em !important; line-height: 1.35; }
+  .modal-sub { font-size: 11.5px; letter-spacing: .02em; line-height: 1.5; }
+  .modal-body { padding-right: 2px; }
+  .modal-foot { flex-wrap: wrap; justify-content: stretch !important; gap: 8px !important; margin-top: 10px !important; }
+  .modal-foot .btn, .defeat-foot .btn, .risk-foot .btn { flex: 1 1 96px; min-width: 0 !important; padding: 10px 8px !important; font-size: 14px !important; letter-spacing: .05em !important; text-indent: 0 !important; white-space: normal; line-height: 1.3; }
+  .modal-close { right: 6px; top: 4px; }
+  .modal-body .btn { white-space: normal; line-height: 1.35; }
+
+  /* ---------- 标题画面 ---------- */
+  #scr-title .title-frame { inset: 10px; }
+  .title-content { justify-content: flex-start; overflow-y: auto; padding: 13vh 14px 14px; }
+  .title-over { font-size: 11px; letter-spacing: .14em; text-indent: .14em; margin-bottom: 10px; text-align: center; white-space: nowrap; }
+  .title-main { font-size: clamp(34px, 12vw, 58px); letter-spacing: .05em; text-indent: .05em; line-height: 1.15; white-space: nowrap; }
+  .title-div { width: min(300px, 74vw); margin: 12px 0 10px; }
+  .title-sub { font-size: clamp(13px, 3.6vw, 17px); letter-spacing: .16em; text-indent: .16em; margin-bottom: 24px; text-align: center; }
+  .title-menu { width: 100%; gap: 10px; }
+  .title-menu .btn { width: min(270px, 78vw); padding: 12px 14px; font-size: 16px; letter-spacing: .14em; text-indent: .14em; }
+  .title-menu .btn-main { font-size: 18px; padding: 13px 14px; }
+  .title-foot { position: static; margin-top: 20px; padding: 0 2px; font-size: 10.5px; line-height: 1.65; letter-spacing: .03em; text-align: center; opacity: .7; }
+
+  /* ---------- 创建角色 ---------- */
+  .create-wrap { height: 100%; padding: 10px 10px 12px; gap: 8px; overflow-y: auto; }
+  .create-head { flex-direction: column; align-items: stretch; gap: 6px; padding-bottom: 8px; }
+  .create-head h2 { font-size: 22px; letter-spacing: .16em; }
+  .create-head p { font-size: 11.5px; line-height: 1.6; letter-spacing: .02em; }
+  .create-fields { flex-wrap: wrap; gap: 8px 10px; align-items: center; }
+  .create-hero-ava { width: 38px; height: 48px; }
+  .field { flex: 1 1 130px; min-width: 0; gap: 6px; font-size: 12.5px; white-space: nowrap; }
+  .field input { flex: 1 1 60px; width: auto; min-width: 0; padding: 9px 8px; font-size: 15px; }
+  .create-body { display: block; flex: none; overflow: visible; }
+  .class-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: none !important; gap: 8px; }
+  .cls-card { padding: 9px 6px 8px; gap: 2px; }
+  .cls-seal { width: 36px; height: 36px; font-size: 19px; }
+  .cls-name { font-size: 16px; margin-top: 2px; letter-spacing: .1em; }
+  .cls-en { font-size: 9px; letter-spacing: .16em; }
+  .cls-tag { font-size: 10.5px; line-height: 1.35; }
+  .cls-detail { margin-top: 10px; padding: 12px 10px 10px; overflow: visible; }
+  .cls-detail .d-top { gap: 8px; padding-bottom: 6px; }
+  .cls-detail .d-name { font-size: 21px; letter-spacing: .1em; }
+  .cls-detail .d-en { font-size: 11px; letter-spacing: .18em; }
+  .detail-quote { margin: 9px 0 6px; font-size: 14px; line-height: 1.7; }
+  .detail-desc { font-size: 12.5px; line-height: 1.7; }
+  .stat-list { margin-top: 9px; gap: 4px 10px; }
+  .detail-sub, .detail-lyles { font-size: 12.5px; line-height: 1.7; }
+  .detail-sub { margin-top: 9px; }
+  .detail-lyles { margin-top: 8px; padding: 8px 9px; }
+  .create-foot { flex-direction: column; align-items: stretch; gap: 8px; padding-top: 9px; }
+  .create-foot .hint { max-width: 100%; font-size: 11px; line-height: 1.6; letter-spacing: 0; }
+  #cStart { width: 100%; padding: 12px 10px; font-size: 17px; letter-spacing: .12em; text-indent: .12em; }
+
+  /* ---------- 视觉小说 ---------- */
+  .vn-top { flex-direction: column; align-items: flex-start; gap: 5px; padding: 8px 8px 0; }
+  .vn-loc { max-width: 100%; font-size: 12px; letter-spacing: .04em; line-height: 1.45; padding: 5px 10px 5px 8px; white-space: normal; gap: 5px; }
+  .vn-loc em { font-size: 11px; margin-left: 2px; }
+  .vn-loc .vn-bgtag { display: none; }
+  .vn-tools { max-width: 100%; flex-wrap: wrap; gap: 5px; justify-content: flex-start; }
+  .tool { padding: 6px 10px; min-height: 34px; font-size: 12px; letter-spacing: .06em; }
+  .vn-chapter { display: none; }
+  .vn-dialog { bottom: 10px; width: calc(100vw - 16px); min-height: 0; padding: 26px 18px 26px; }
+  .vn-name { left: 14px; top: -15px; padding: 4px 16px; font-size: 14px; letter-spacing: .12em; }
+  .vn-text { font-size: 16px; line-height: 1.85; letter-spacing: .01em; }
+  .vn-next { right: 14px; bottom: 8px; font-size: 12px; }
+  .vn-portrait { right: 6px; top: 96px; bottom: auto; }
+  .vn-portrait .pcard { width: 118px; padding: 6px; }
+  .vn-portrait .pcard-name { font-size: 12px; padding: 3px 12px; bottom: -11px; letter-spacing: .14em; }
+  #scr-vn:has(.vn-choices:not(.hidden)) .vn-portrait { opacity: .16; }
+  .vn-choices { width: calc(100vw - 20px); gap: 8px; top: 42%; }
+  .choice-card { padding: 11px 12px 11px 10px; gap: 10px; }
+  .choice-key { width: 28px; height: 28px; font-size: 13px; }
+  .choice-label { font-size: 15px; line-height: 1.5; }
+
+  /* ---------- 战斗 ---------- */
+  .bt-wrap { padding: 8px 9px 8px; gap: 6px; }
+  .bt-top .bt-title { font-size: 13px; letter-spacing: .12em; }
+  .bt-top .bt-round { font-size: 12px; padding: 3px 9px; letter-spacing: .1em; }
+  .bt-field { flex-direction: column; justify-content: center; align-items: stretch; gap: 7px; padding: 0 2px; overflow-y: auto; }
+  .bt-enemy { order: 1; }
+  .bt-party { order: 2; }
+  .bt-field::before, .bt-field::after { display: none; }
+  .bt-party { width: 100%; gap: 5px; }
+  .unit-card { width: 100%; padding: 5px 8px; gap: 7px; }
+  .unit-card.active { transform: none; }
+  .unit-ava { width: 36px; height: 36px; }
+  .unit-name { font-size: 13px; }
+  .ubar { height: 6px; margin-top: 3px; }
+  .bt-enemy { width: 100%; display: grid; grid-template-columns: 92px minmax(0, 1fr); grid-template-areas: "frame info" "hp hp" "desc desc"; gap: 5px 9px; align-items: center; margin-top: 0; }
+  .bt-enemy .enemy-frame { grid-area: frame; width: 92px; height: 70px; aspect-ratio: auto; padding: 4px; }
+  .bt-enemy > div:nth-child(2) { grid-area: info; min-width: 0; }
+  .enemy-name { font-size: 16px; letter-spacing: .05em; line-height: 1.3; }
+  .enemy-sub { font-size: 11px; letter-spacing: .02em; line-height: 1.4; }
+  .enemy-hp { grid-area: hp; margin-top: 0; gap: 6px; }
+  .enemy-hp .bar { height: 11px; }
+  .enemy-hp span { min-width: 68px; font-size: 11px; }
+  .enemy-desc { grid-area: desc; font-size: 11.5px; line-height: 1.55; padding: 4px 7px; max-height: 52px; overflow-y: auto; }
+  .bt-bubble { max-width: 94%; top: -2px; font-size: 12px; padding: 6px 10px; }
+  .bt-log { min-height: 34px; max-height: 66px; overflow-y: auto; font-size: 12.5px; padding: 5px 10px; }
+  .bt-actions { gap: 6px; min-height: 0; }
+  .act-btn { flex: 1 1 40%; min-width: 0 !important; padding: 8px 6px; }
+  .act-btn b { font-size: 14px; letter-spacing: .04em; }
+  .act-btn small { font-size: 10.5px; line-height: 1.3; }
+  .bt-return { min-height: 40px; font-size: 13px; }
+  .bt-clue-layer { padding: 8px; }
+  .bt-fx { font-size: 28px; }
+
+  #scr-hub .atlas-hud .nav-btn { min-height: 36px; padding: 7px 10px; }
+
+  /* ---------- 行囊 / 队伍 / 评级 / 种族 ---------- */
+  .ps-card { flex-wrap: wrap; gap: 6px 8px; padding: 7px 8px; }
+  .ps-card > .pl-ava { width: 38px; height: 38px; }
+  .ps-card > div:not(.pl-ava) { flex: 1 1 120px; min-width: 0; display: flex; flex-direction: column; }
+  .ps-card b { font-size: 14px; }
+  .ps-card span { font-size: 11.5px; line-height: 1.5; white-space: normal !important; }
+  .ps-card > .btn { flex: 1 1 100%; width: 100%; margin-top: 2px; padding: 8px 10px; font-size: 13px; letter-spacing: .06em; text-indent: .06em; }
+  .party-strip { gap: 8px; margin-bottom: 12px; }
+  .party-strip .ps-card { flex: 1 1 calc(50% - 4px); }
+  .party-strip .ps-card b, .party-strip .ps-card span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bag-cols { grid-template-columns: 1fr; gap: 14px; }
+  .item { padding: 8px 9px; gap: 9px; }
+  .item-seal { width: 32px; height: 32px; font-size: 14px; }
+  .item-n { font-size: 14px; flex-wrap: wrap; }
+  .item-d { font-size: 12px; line-height: 1.55; }
+  .bag-skills { padding: 8px 10px; font-size: 12px; line-height: 1.8; }
+  .rank-cols { grid-template-columns: 1fr !important; gap: 14px; }
+  .rank-row { padding: 7px 8px; gap: 8px; }
+  .rank-row .rank-badge { width: 38px !important; height: 38px !important; font-size: 11px !important; }
+  .rank-info b { font-size: 12.5px; }
+  .rank-info small { font-size: 11px; }
+  .rank-state { font-size: 10px; padding: 2px 5px; white-space: nowrap; }
+  .ach-row { flex-wrap: wrap; gap: 4px 8px; }
+  .ach-row small { margin-left: 0; flex-basis: 100%; text-align: left; }
+  .race-tabs { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; overflow: visible; margin-bottom: 10px; }
+  .race-tab { min-width: 0; padding: 6px 3px; gap: 2px; }
+  .race-seal { width: 30px; height: 30px; font-size: 14px; }
+  .race-tab b { font-size: 12px; }
+  .race-tab small { font-size: 10px; }
+  .race-detail { padding: 12px 10px; }
+  .race-title { gap: 10px; }
+  .race-seal.big { width: 42px; height: 42px; font-size: 19px; }
+  .race-title h3 { font-size: 18px; gap: 6px; }
+  .race-cols, .race-extra, .race-evs { grid-template-columns: 1fr !important; gap: 10px; }
+  .v21-public-card { flex-wrap: wrap; gap: 6px 8px; }
+  .v21-progress { flex-wrap: wrap; gap: 4px 10px; }
+
+  /* ---------- 存读档 / 商店行 ---------- */
+  .slot-row { flex-wrap: wrap; gap: 8px; padding: 9px 10px; }
+  .slot-info { flex: 1 1 100%; }
+  .slot-act { width: 100%; flex: none; flex-wrap: wrap; gap: 6px; }
+  .slot-act .btn { flex: 1 1 80px; min-width: 0 !important; padding: 8px 6px; font-size: 12.5px; }
+  .shop-row .btn { font-size: 12px; padding: 6px 8px; }
+}
+
+/* ---------- 手机横屏（高度很小的宽屏） ---------- */
+@media (max-height: 520px) and (orientation: landscape) and (max-width: 1024px){
+  .title-content { justify-content: center; padding: 8px 14px 10px; }
+  .title-over { margin-bottom: 4px; }
+  .title-main { font-size: clamp(28px, 7vh, 44px); }
+  .title-div { margin: 6px 0; }
+  .title-sub { margin-bottom: 10px; font-size: 13px; }
+  .title-menu { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .title-menu .btn { width: auto; min-width: 150px; padding: 9px 14px; font-size: 14px; }
+  .title-menu .btn-main { font-size: 15px; }
+  .title-foot { margin-top: 8px; font-size: 9.5px; line-height: 1.5; }
+  .create-wrap { overflow-y: auto; }
+  .create-head h2 { font-size: 18px; }
+  .create-head p { font-size: 11px; }
+  .class-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .cls-card { padding: 6px 4px; }
+  .cls-seal { width: 28px; height: 28px; font-size: 15px; }
+  .cls-name { font-size: 13px; }
+  .cls-en { display: none; }
+  .cls-tag { font-size: 9.5px; }
+  .cls-detail { margin-top: 8px; }
+  .vn-portrait { top: auto; bottom: 132px; right: 8px; }
+  .vn-portrait .pcard { width: 86px; }
+  .vn-dialog { bottom: 6px; padding: 20px 16px 20px; }
+  .vn-text { font-size: 14px; line-height: 1.7; }
+  .vn-choices { top: 46%; }
+  .choice-card { padding: 7px 10px; }
+  .choice-label { font-size: 13.5px; line-height: 1.4; }
+  .bt-wrap { padding: 5px 10px; gap: 4px; }
+  .bt-top .bt-title { font-size: 12px; }
+  .bt-top .bt-round { font-size: 11px; padding: 2px 8px; }
+  .bt-field { flex-direction: row; justify-content: space-between; align-items: center; gap: 10px; }
+  .bt-enemy { order: 2; width: min(330px, 40vw); display: flex; flex-direction: column; gap: 4px; }
+  .bt-enemy .enemy-frame { width: 100%; height: auto; aspect-ratio: 4/3; }
+  .bt-enemy > div:nth-child(2) { min-width: 0; }
+  .enemy-name { font-size: 15px; }
+  .enemy-desc { max-height: 36px; font-size: 10.5px; padding: 3px 6px; }
+  .bt-party { order: 1; width: auto; flex: 1 1 0; gap: 4px; }
+  .unit-card { width: 100%; max-width: 280px; padding: 3px 8px; }
+  .bt-log { min-height: 26px; max-height: 42px; font-size: 11.5px; padding: 3px 10px; }
+  .act-btn { flex: 0 1 auto; padding: 5px 9px; }
+  .act-btn b { font-size: 12.5px; }
+  .act-btn small { font-size: 9.5px; }
+  .bt-actions { gap: 5px; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+  .bt-return { min-height: 28px; font-size: 12px; }
+}
+
+/* ============ 首屏加载提示（单文件包体较大，先给反馈再渲染标题） ============ */
+#bootLoading{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 42%,#1b1326 0%,#0b0811 72%);color:#efe4cf;font-family:"Noto Serif SC","Source Han Serif SC","Songti SC",serif;text-align:center;padding:24px;transition:opacity .35s ease}
+#bootLoading.done{opacity:0;pointer-events:none}
+#bootLoading .boot-box{max-width:320px}
+#bootLoading .boot-spin{width:42px;height:42px;margin:0 auto 18px;border:2px solid rgba(201,164,92,.28);border-top-color:#efd79f;border-radius:50%;animation:bootSpin 1s linear infinite}
+#bootLoading .boot-title{font-size:24px;letter-spacing:.16em;color:#efd79f;font-weight:700;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+#bootLoading .boot-msg{margin-top:12px;font-size:14px;letter-spacing:.08em;color:#e6d8bf}
+#bootLoading .boot-sub{margin-top:10px;font-size:12px;line-height:1.7;color:#a89a85}
+@keyframes bootSpin{to{transform:rotate(360deg)}}
+</style>
 </head>
 <body>
+<div id="bootLoading" role="status" aria-live="polite"><div class="boot-box"><div class="boot-spin"></div><div class="boot-title">艾瑟莉亚幻想纪</div><div class="boot-msg">正在加载游戏资源…</div><div class="boot-sub">单文件包含约 20MB 美术与剧情数据，首次打开或移动网络下需要稍等片刻<br>若长时间停在此页，请刷新重试或切换网络</div></div></div>
 <div id="app">
   <!-- 标题 -->
   <section id="scr-title" class="screen">
@@ -36981,6 +37205,9 @@ openNight=async function(...args){
 
 window.addEventListener('DOMContentLoaded', initApp);
 
+</script>
+<script>
+(function(){ function hideBoot(){ var b=document.getElementById('bootLoading'); if(!b) return; b.classList.add('done'); setTimeout(function(){ if(b.parentNode) b.parentNode.removeChild(b); }, 400); } if (document.readyState === 'complete') setTimeout(hideBoot, 60); else window.addEventListener('load', function(){ setTimeout(hideBoot, 60); }); setTimeout(function(){ var b=document.getElementById('bootLoading'); if(b){ var sub=b.querySelector('.boot-sub'); if(sub) sub.innerHTML='仍在加载…如果已经超过 1 分钟，请刷新页面或切换网络后重试'; } }, 60000); })();
 </script>
 </body>
 </html>
